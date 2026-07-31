@@ -6,6 +6,7 @@ import {
   PHONE_DISPLAY,
   addressLines,
   scheduleLines,
+  socialLinks,
   whatsappUrl,
 } from '../../../features/contact/domain/contact.data';
 import { treatments } from '../../../features/treatments/domain/treatments.data';
@@ -26,4 +27,6 @@ export class FooterComponent {
   readonly addressLines = addressLines;
   readonly scheduleLines = scheduleLines;
   readonly whatsappHref = whatsappUrl();
+  readonly facebookHref = socialLinks.find((social) => social.name === 'Facebook')?.href ?? '#';
+  readonly instagramHref = socialLinks.find((social) => social.name === 'Instagram')?.href ?? '#';
 }
