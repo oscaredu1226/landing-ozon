@@ -1,10 +1,13 @@
 header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 30;
+  left: 0;
+  right: 0;
+  z-index: 1000;
   border-bottom: 1px solid var(--border);
   background: oklch(1 0 0 / 0.98);
   backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px oklch(0.31 0.09 236 / 0.08);
 }
 
 .header-inner {
@@ -95,7 +98,7 @@ header {
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: 1010;
   background: oklch(0.45 0.078 219.6 / 0.4);
 }
 
@@ -103,7 +106,7 @@ header {
   position: fixed;
   inset-block: 0;
   right: 0;
-  z-index: 50;
+  z-index: 1020;
   display: flex;
   width: 86%;
   max-width: 24rem;

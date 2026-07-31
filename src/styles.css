@@ -1,5 +1,6 @@
 :root {
   --radius: 0.875rem;
+  --header-height: 68px;
   --background: oklch(1 0 0);
   --foreground: oklch(0.28 0.07 235);
   --card: oklch(1 0 0);
@@ -146,6 +147,7 @@ li {
 
 .app-main {
   flex: 1;
+  padding-top: var(--header-height);
 }
 
 .container-clinic {

@@ -1,7 +1,16 @@
 <ol>
   @for (item of steps; track item.step) {
     <li class="card-clinic">
-      <span aria-hidden="true">{{ item.step }}</span>
+      <div class="step-marker">
+        <span class="step-number" aria-hidden="true">{{ item.step }}</span>
+        <span class="step-icon" aria-hidden="true">
+          @if (item.image) {
+            <img [src]="item.image" [alt]="item.title" width="72" height="72" loading="lazy" />
+          } @else {
+            {{ item.step }}
+          }
+        </span>
+      </div>
       <div>
         <h3><span class="sr-only">Paso {{ item.step }}: </span>{{ item.title }}</h3>
         <p>{{ item.description }}</p>

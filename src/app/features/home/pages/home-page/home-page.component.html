@@ -34,7 +34,11 @@
   <div class="container-clinic trust-grid">
     @for (point of trustPoints; track point.title) {
       <article>
-        <app-icon [name]="point.icon" size="2.15rem" />
+        @if (point.image) {
+          <img [src]="point.image" [alt]="point.title" width="56" height="56" loading="lazy" />
+        } @else {
+          <app-icon [name]="point.icon" size="2.15rem" />
+        }
         <div>
           <h2>{{ point.title }}</h2>
           <p>{{ point.description }}</p>
