@@ -1,0 +1,36 @@
+@if (items.length === 0) {
+  <p class="empty card-clinic">No hay preguntas disponibles en esta categoría.</p>
+} @else {
+  <div class="faq-list">
+    @for (item of items; track item.question; let index = $index) {
+      <div class="faq-item card-clinic">
+        <h3>
+          <button
+            type="button"
+            [attr.aria-expanded]="openIndex === index"
+            [attr.aria-controls]="'faq-panel-' + index"
+            [id]="'faq-button-' + index"
+            (click)="toggle(index)"
+          >
+            {{ item.question }}
+            <app-icon
+              name="ChevronDown"
+              [class.rotated]="openIndex === index"
+              size="1.25rem"
+            />
+          </button>
+        </h3>
+        @if (openIndex === index) {
+          <div
+            class="panel"
+            role="region"
+            [id]="'faq-panel-' + index"
+            [attr.aria-labelledby]="'faq-button-' + index"
+          >
+            {{ item.answer }}
+          </div>
+        }
+      </div>
+    }
+  </div>
+}

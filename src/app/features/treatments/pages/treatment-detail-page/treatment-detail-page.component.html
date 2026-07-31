@@ -1,0 +1,118 @@
+@if (treatment(); as item) {
+  <section class="hero-section bg-surface">
+    <div class="container-clinic two-column">
+      <div class="stack gap-6">
+        <app-breadcrumbs
+          [items]="[
+            { label: 'Inicio', to: '/' },
+            { label: 'Tratamientos', to: '/tratamientos' },
+            { label: item.name }
+          ]"
+        />
+        <h1 class="heading-1">{{ item.name }}</h1>
+        <p class="text-muted text-base-lg">{{ item.intro }}</p>
+        <div class="button-row">
+          <a routerLink="/agendar-cita" class="btn btn-primary">Agendar una evaluación</a>
+          <app-whatsapp-button />
+        </div>
+        <app-notice>{{ medicalNotice }}</app-notice>
+      </div>
+
+      <img
+        [src]="treatmentImage"
+        [alt]="'Consultorio donde se realiza el procedimiento de ' + item.name.toLowerCase()"
+        width="1200"
+        height="900"
+        loading="lazy"
+        class="image-rounded aspect-4-3"
+      />
+    </div>
+  </section>
+
+  <section class="section-y bg-white">
+    <div class="container-clinic grid treatment-layout gap-10">
+      <div class="stack gap-10">
+        <section class="stack gap-3">
+          <h2 class="heading-2">¿Qué es?</h2>
+          <p class="text-muted text-base-lg">{{ item.what }}</p>
+        </section>
+
+        <section class="stack gap-4">
+          <h2 class="heading-2">¿Cómo puede ayudar?</h2>
+          <ul class="bullet-list">
+            @for (point of item.help; track point) {
+              <li><app-icon name="CheckCircle2" /> <span>{{ point }}</span></li>
+            }
+          </ul>
+        </section>
+
+        <section class="stack gap-4">
+          <h2 class="heading-2">¿Cómo se realiza?</h2>
+          <ul class="bullet-list">
+            @for (point of item.how; track point) {
+              <li><app-icon name="CheckCircle2" /> <span>{{ point }}</span></li>
+            }
+          </ul>
+        </section>
+
+        <section class="stack gap-4">
+          <h2 class="heading-2">¿Para quién puede estar indicado?</h2>
+          <ul class="bullet-list">
+            @for (point of item.indicatedFor; track point) {
+              <li><app-icon name="CheckCircle2" /> <span>{{ point }}</span></li>
+            }
+          </ul>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <div class="card-clinic side-card">
+          <h2 class="heading-3">Información general</h2>
+          <dl>
+            @for (row of item.sidebar; track row.label) {
+              <div>
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.value }}</dd>
+              </div>
+            }
+          </dl>
+          <a routerLink="/agendar-cita" class="btn btn-primary btn-full">Agendar una evaluación</a>
+          <app-whatsapp-button [fullWidth]="true" />
+        </div>
+        <app-notice tone="alert">
+          Aviso importante: la información presentada no reemplaza una evaluación profesional.
+        </app-notice>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-y bg-surface">
+    <div class="container-clinic stack gap-10">
+      <app-section-heading
+        title="¿Cómo es el proceso del tratamiento?"
+        description="Cada etapa se explica con claridad y se adapta a la evaluación de tu caso."
+      />
+      <app-process-timeline [steps]="item.process" />
+    </div>
+  </section>
+
+  <section class="section-y bg-white">
+    <div class="container-clinic stack gap-10">
+      <app-section-heading title="Preguntas frecuentes" [description]="faqDescription(item)" />
+      <div class="faq-wrap">
+        <app-faq-accordion [items]="item.faqs" />
+      </div>
+    </div>
+  </section>
+
+  <app-cta-banner />
+  <app-contact-strip />
+} @else {
+  <section class="section-y bg-surface">
+    <div class="container-clinic not-found">
+      <h1 class="heading-2">Tratamiento no disponible</h1>
+      <p class="text-muted">El tratamiento solicitado no existe o ha sido movido.</p>
+      <a routerLink="/tratamientos" class="btn btn-primary">Ver tratamientos</a>
+    </div>
+  </section>
+}

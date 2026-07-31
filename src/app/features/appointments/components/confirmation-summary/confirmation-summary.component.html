@@ -1,0 +1,11 @@
+<div class="card-clinic summary">
+  <h2 class="heading-3">Resumen de tu solicitud</h2>
+  <dl>
+    @for (row of rows; track row.label) {
+      <div>
+        <dt>{{ row.label }}</dt>
+        <dd>{{ row.value }}</dd>
+      </div>
+    }
+  </dl>
+</div>

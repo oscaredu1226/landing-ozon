@@ -1,0 +1,41 @@
+.section-heading {
+  display: flex;
+  max-width: 42rem;
+  margin-inline: auto;
+  flex-direction: column;
+  gap: 1rem;
+  text-align: center;
+}
+
+.section-heading.left {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  margin-inline: auto;
+  align-items: center;
+  border-radius: 999px;
+  background: oklch(0.882 0.034 205.8 / 0.6);
+  padding: 0.375rem 1rem;
+  color: var(--brand-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.left .eyebrow {
+  margin-inline: 0;
+}
+
+p {
+  color: var(--muted-foreground);
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  p {
+    font-size: 1.125rem;
+  }
+}

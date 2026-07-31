@@ -1,0 +1,36 @@
+<section class="section-y bg-surface">
+  <div class="container-clinic confirmation-wrap">
+    @if (!data) {
+      <div class="card-clinic empty-state">
+        <app-icon name="FileQuestion" size="2.5rem" />
+        <h1 class="heading-3">No encontramos una solicitud reciente.</h1>
+        <p>Puedes completar el formulario para generar una solicitud de demostración.</p>
+        <a routerLink="/agendar-cita" class="btn btn-primary">Ir a solicitar una cita</a>
+      </div>
+    } @else {
+      <div class="success-head">
+        <app-icon name="CheckCircle2" size="3.5rem" />
+        <h1 class="heading-1">¡Tu solicitud ha sido recibida!</h1>
+        <p class="text-muted text-base-lg">
+          Tu solicitud ha sido registrada en esta demostración. En una implementación real, el equipo
+          de OZON se comunicaría contigo para confirmar la disponibilidad.
+        </p>
+      </div>
+
+      <app-notice tone="alert">Esta pantalla no representa una cita médica confirmada.</app-notice>
+      <app-confirmation-summary [data]="data" />
+
+      <div class="stack gap-6">
+        <h2 class="heading-2">¿Qué sigue?</h2>
+        <app-process-timeline [steps]="nextSteps" />
+      </div>
+
+      <div class="button-row">
+        <a routerLink="/" class="btn btn-primary">Volver al inicio</a>
+        <app-whatsapp-button label="Contactar por WhatsApp" />
+      </div>
+    }
+  </div>
+</section>
+
+<app-cta-banner />

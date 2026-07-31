@@ -1,0 +1,9 @@
+.specialist-image {
+  max-width: 28rem;
+}
+
+.doctor {
+  color: var(--brand-dark);
+  font-size: 1.25rem;
+  font-weight: 800;
+}

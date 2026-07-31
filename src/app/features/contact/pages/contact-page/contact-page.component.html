@@ -1,0 +1,62 @@
+<section class="hero-section bg-surface">
+  <div class="container-clinic">
+    <app-section-heading
+      level="h1"
+      title="Contáctanos"
+      description="Estamos disponibles para resolver tus consultas y ayudarte a programar una evaluación."
+    />
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic card-grid-3">
+    @for (item of contactItems; track item.type) {
+      <app-contact-card [item]="item" />
+    }
+  </div>
+</section>
+
+<section class="section-y bg-surface">
+  <div class="container-clinic two-column">
+    <div class="stack gap-4">
+      <img
+        [src]="mapImage"
+        alt="Mapa referencial con la ubicación de la clínica OZON"
+        width="1200"
+        height="800"
+        loading="lazy"
+        class="image-rounded aspect-3-2 map"
+      />
+      <a [href]="directionsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+        Cómo llegar
+      </a>
+    </div>
+    <img
+      [src]="facadeImage"
+      alt="[Imagen referencial] Fachada exterior de una clínica moderna"
+      width="1200"
+      height="800"
+      loading="lazy"
+      class="image-rounded aspect-3-2"
+    />
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic card-grid-2">
+    @for (social of socialLinks; track social.name) {
+      <article class="card-clinic social-card">
+        <span class="icon-badge">
+          <app-icon [name]="social.name === 'Facebook' ? 'Facebook' : 'Instagram'" size="1.5rem" />
+        </span>
+        <h2 class="heading-3">{{ social.name }}</h2>
+        <p>{{ social.description }}</p>
+        <a [href]="social.href" target="_blank" rel="noopener noreferrer">
+          Visitar {{ social.name }}
+        </a>
+      </article>
+    }
+  </div>
+</section>
+
+<app-cta-banner />

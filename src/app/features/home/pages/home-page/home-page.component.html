@@ -1,0 +1,110 @@
+<section class="hero-section bg-surface">
+  <div class="container-clinic two-column">
+    <div class="hero-copy fade-up">
+      <span class="hero-pill">Atención especializada en terapia del dolor</span>
+      <h1 class="heading-1">Recupera movimiento y confianza con una atención personalizada</h1>
+      <p class="text-muted text-base-lg">
+        Evaluamos tu condición y te orientamos sobre las alternativas de tratamiento más adecuadas
+        para tu caso.
+      </p>
+      <div class="button-row">
+        <a routerLink="/agendar-cita" class="btn btn-primary">Agendar una evaluación</a>
+        <app-whatsapp-button />
+      </div>
+      <ul class="trust-grid">
+        @for (point of trustPoints; track point) {
+          <li>
+            <app-icon name="CheckCircle2" />
+            {{ point }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <img
+      [src]="heroImage"
+      alt="Especialista conversando de forma cercana con una paciente adulta en un consultorio iluminado"
+      width="1400"
+      height="1050"
+      class="image-rounded aspect-4-3"
+    />
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading
+      title="¿Qué tipos de dolor atendemos?"
+      description="Brindamos atención para diferentes condiciones que pueden afectar tu movilidad, bienestar y calidad de vida."
+    />
+    <div class="pain-grid">
+      @for (condition of painConditions; track condition.title) {
+        <app-pain-condition-card [condition]="condition" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section-y bg-surface">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading title="Tratamientos destacados" />
+    <div class="card-grid-4">
+      @for (treatment of featuredTreatments; track treatment!.slug) {
+        <app-treatment-card [treatment]="treatment!" />
+      }
+    </div>
+    <div class="center">
+      <a routerLink="/tratamientos" class="btn btn-secondary">Ver todos los tratamientos</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading title="¿Por qué elegir OZON?" />
+    <div class="card-grid-4">
+      @for (benefit of benefits; track benefit.title) {
+        <app-benefit-card [benefit]="benefit" />
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section-y bg-surface">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading
+      title="¿Cómo es nuestro proceso de atención?"
+      description="Un proceso claro, personalizado y enfocado en tu bienestar."
+    />
+    <app-process-timeline [steps]="careProcess" />
+  </div>
+</section>
+
+<app-specialist-preview />
+
+<section class="section-y bg-surface">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading title="Experiencias de nuestros pacientes" />
+    <div class="card-grid-3">
+      @for (testimonial of testimonials; track testimonial.label) {
+        <app-testimonial-card [quote]="testimonial.quote" [label]="testimonial.label" />
+      }
+    </div>
+    <p class="disclaimer">{{ testimonialsDisclaimer }}</p>
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading title="Preguntas frecuentes" />
+    <div class="faq-wrap">
+      <app-faq-accordion [items]="homeFaqs" />
+    </div>
+    <div class="center">
+      <a routerLink="/preguntas-frecuentes" class="btn btn-secondary">Ver todas las preguntas</a>
+    </div>
+  </div>
+</section>
+
+<app-cta-banner />
+<app-contact-strip />

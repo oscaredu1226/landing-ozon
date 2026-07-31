@@ -1,0 +1,78 @@
+<footer>
+  <div class="container-clinic footer-grid">
+    <div class="brand-block">
+      <app-logo variant="light" />
+      <p>
+        Atención especializada y personalizada para ayudarte a controlar el dolor y mejorar tu
+        calidad de vida.
+      </p>
+    </div>
+
+    <nav aria-label="Navegación del pie de página">
+      <h2>Navegación</h2>
+      <ul>
+        @for (item of footerNavigation; track item.to) {
+          <li><a [routerLink]="item.to">{{ item.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="Tratamientos">
+      <h2>Tratamientos</h2>
+      <ul>
+        @for (treatment of treatments; track treatment.slug) {
+          <li><a [routerLink]="['/tratamientos', treatment.slug]">{{ treatment.name }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="Información legal">
+      <h2>Información</h2>
+      <ul>
+        @for (item of legalNavigation; track item.to) {
+          <li><a [routerLink]="item.to">{{ item.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="contact-block">
+      <h2>Contacto</h2>
+      <ul>
+        <li>
+          <app-icon name="MessageCircle" size="1rem" />
+          <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
+            WhatsApp: {{ phoneDisplay }}
+          </a>
+        </li>
+        <li>
+          <app-icon name="Phone" size="1rem" />
+          <a href="tel:+51987468459">{{ phoneDisplay }}</a>
+        </li>
+        <li>
+          <app-icon name="Mail" size="1rem" />
+          <span>[Correo oficial]</span>
+        </li>
+        <li>
+          <app-icon name="MapPin" size="1rem" />
+          <span>
+            @for (line of addressLines; track line) {
+              <span class="line">{{ line }}</span>
+            }
+          </span>
+        </li>
+        <li>
+          <app-icon name="Clock" size="1rem" />
+          <span>
+            @for (line of scheduleLines; track line) {
+              <span class="line">{{ line }}</span>
+            }
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <div class="container-clinic">© 2026 OZON - Terapia del Dolor. Todos los derechos reservados.</div>
+  </div>
+</footer>

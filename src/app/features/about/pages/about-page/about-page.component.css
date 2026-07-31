@@ -1,0 +1,23 @@
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem;
+}
+
+.info-card p,
+.philosophy p,
+.principle-card {
+  color: var(--muted-foreground);
+}
+
+.value-card,
+.principle-card {
+  padding: 1.5rem;
+}
+
+.value-card {
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 800;
+}

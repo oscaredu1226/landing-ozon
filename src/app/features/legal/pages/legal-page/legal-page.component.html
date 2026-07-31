@@ -1,0 +1,23 @@
+<section class="section-y bg-white">
+  <div class="container-clinic legal-wrap">
+    <app-breadcrumbs [items]="[{ label: 'Inicio', to: '/' }, { label: page().title }]" />
+    <h1 class="heading-1">{{ page().title }}</h1>
+    <p class="updated">{{ page().updatedAt }}</p>
+
+    <app-notice tone="alert">
+      Contenido legal provisional. Debe ser revisado y aprobado por un profesional antes de publicar
+      el sitio.
+    </app-notice>
+
+    <div class="legal-content">
+      @for (section of page().sections; track section.title) {
+        <section>
+          <h2 class="heading-3">{{ section.title }}</h2>
+          @for (paragraph of section.paragraphs; track paragraph) {
+            <p>{{ paragraph }}</p>
+          }
+        </section>
+      }
+    </div>
+  </div>
+</section>

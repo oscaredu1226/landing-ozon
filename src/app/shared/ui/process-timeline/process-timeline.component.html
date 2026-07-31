@@ -1,0 +1,11 @@
+<ol>
+  @for (item of steps; track item.step) {
+    <li class="card-clinic">
+      <span aria-hidden="true">{{ item.step }}</span>
+      <div>
+        <h3><span class="sr-only">Paso {{ item.step }}: </span>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+      </div>
+    </li>
+  }
+</ol>

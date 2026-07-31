@@ -1,0 +1,16 @@
+<nav aria-label="Ruta de navegación">
+  <ol>
+    @for (item of items; track item.label; let last = $last) {
+      <li>
+        @if (item.to) {
+          <a [routerLink]="item.to">{{ item.label }}</a>
+        } @else {
+          <span aria-current="page">{{ item.label }}</span>
+        }
+        @if (!last) {
+          <app-icon name="ChevronRight" size="1rem" />
+        }
+      </li>
+    }
+  </ol>
+</nav>

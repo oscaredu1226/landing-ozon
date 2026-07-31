@@ -1,0 +1,50 @@
+<section class="section-y bg-white" aria-labelledby="contacto-rapido">
+  <div class="container-clinic two-column">
+    <div class="stack gap-6">
+      <h2 id="contacto-rapido" class="heading-2">Información de contacto</h2>
+      <ul class="contact-list">
+        <li>
+          <app-icon name="MessageCircle" class="whatsapp" />
+          <div>
+            <p class="label">WhatsApp</p>
+            <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">{{ phoneDisplay }}</a>
+          </div>
+        </li>
+        <li>
+          <app-icon name="Phone" />
+          <div>
+            <p class="label">Teléfono</p>
+            <a href="tel:+51987468459">{{ phoneDisplay }}</a>
+          </div>
+        </li>
+        <li>
+          <app-icon name="MapPin" />
+          <div>
+            <p class="label">Dirección</p>
+            @for (line of addressLines; track line) {
+              <p class="muted">{{ line }}</p>
+            }
+          </div>
+        </li>
+        <li>
+          <app-icon name="Clock" />
+          <div>
+            <p class="label">Horario</p>
+            @for (line of scheduleLines; track line) {
+              <p class="muted">{{ line }}</p>
+            }
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <img
+      [src]="mapImage"
+      alt="Vista referencial del mapa con la ubicación de la clínica OZON en José Luis Bustamante y Rivero"
+      width="1200"
+      height="800"
+      loading="lazy"
+      class="image-rounded aspect-3-2 bordered"
+    />
+  </div>
+</section>

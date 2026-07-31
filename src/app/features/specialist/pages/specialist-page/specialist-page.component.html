@@ -1,0 +1,64 @@
+<section class="hero-section bg-surface">
+  <div class="container-clinic two-column">
+    <img
+      [src]="specialistImage"
+      alt="[Fotografía real del especialista] - imagen referencial de un profesional de la salud"
+      width="1000"
+      height="1250"
+      class="image-rounded aspect-4-5 specialist-image"
+    />
+    <div class="stack gap-5">
+      <h1 class="heading-1">Conoce a nuestro especialista</h1>
+      <div>
+        <p class="doctor">[Nombre completo del especialista]</p>
+        <p class="text-muted">[Especialidad médica]</p>
+        <p class="text-muted registry">CMP: [número] · RNE: [número]</p>
+      </div>
+      <p class="text-muted text-base-lg">
+        Profesional dedicado a la evaluación y el tratamiento del dolor, con un enfoque cercano,
+        responsable y personalizado para cada paciente.
+      </p>
+      <div class="button-row">
+        <a routerLink="/agendar-cita" class="btn btn-primary">Agendar una evaluación</a>
+        <app-whatsapp-button />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic stack gap-10">
+    <div class="card-grid-2">
+      @for (block of blocks; track block.title) {
+        <article class="card-clinic info-card">
+          <h2 class="heading-3">{{ block.title }}</h2>
+          <ul class="stack gap-2 text-muted">
+            @for (item of block.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+    <app-notice>
+      Los datos profesionales se mostrarán únicamente cuando se cuente con información verificada.
+    </app-notice>
+  </div>
+</section>
+
+<section class="section-y bg-surface">
+  <div class="container-clinic stack gap-10">
+    <blockquote class="card-clinic quote">
+      “Cada paciente es único. Nuestro compromiso es ofrecer una atención individualizada,
+      responsable y basada en una evaluación profesional.”
+    </blockquote>
+    <app-section-heading title="Áreas de atención" />
+    <ul class="card-grid-3">
+      @for (area of areas; track area) {
+        <li class="card-clinic area-card">{{ area }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-banner />

@@ -1,0 +1,164 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--border);
+  background: oklch(1 0 0 / 0.95);
+  backdrop-filter: blur(12px);
+}
+
+.header-inner {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.75rem;
+}
+
+.actions,
+.desktop-nav ul {
+  display: flex;
+  align-items: center;
+}
+
+.actions {
+  gap: 0.75rem;
+}
+
+.desktop-nav {
+  display: none;
+}
+
+.desktop-nav ul {
+  gap: 0.25rem;
+}
+
+.desktop-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.5rem;
+  padding-inline: 0.75rem;
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: color 200ms ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: var(--brand);
+}
+
+.desktop-nav a.active {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5rem;
+}
+
+.appointment-link,
+.mobile-cta {
+  display: none;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--brand);
+  padding-inline: 1.25rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 800;
+  transition: background-color 200ms ease;
+}
+
+.appointment-link:hover,
+.mobile-cta:hover {
+  background: var(--brand-dark);
+}
+
+.menu-button,
+.close-button {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+  color: var(--foreground);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: oklch(0.45 0.078 219.6 / 0.4);
+}
+
+.mobile-panel {
+  position: fixed;
+  inset-block: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  width: 86%;
+  max-width: 24rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  background: white;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-clinic-lg);
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobile-panel nav a {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  border-radius: 0.75rem;
+  padding-inline: 0.75rem;
+  color: var(--foreground);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.mobile-panel nav a.active {
+  background: var(--surface);
+  color: var(--brand);
+  font-weight: 800;
+}
+
+.mobile-cta {
+  display: inline-flex;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .desktop-nav {
+    display: block;
+  }
+
+  .appointment-link {
+    display: inline-flex;
+  }
+
+  .menu-button,
+  .mobile-wrap {
+    display: none;
+  }
+}

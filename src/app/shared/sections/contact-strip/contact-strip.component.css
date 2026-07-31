@@ -1,0 +1,37 @@
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+li {
+  display: flex;
+  gap: 0.75rem;
+}
+
+app-icon {
+  margin-top: 0.25rem;
+  color: var(--brand);
+}
+
+.whatsapp {
+  color: var(--whatsapp);
+}
+
+.label {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+a,
+.muted {
+  color: var(--muted-foreground);
+}
+
+a:hover {
+  color: var(--brand);
+}
+
+.bordered {
+  border: 1px solid var(--border);
+}

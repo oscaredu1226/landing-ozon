@@ -1,0 +1,15 @@
+<div class="section-heading" [class.left]="align === 'left'">
+  @if (eyebrow) {
+    <span class="eyebrow">{{ eyebrow }}</span>
+  }
+
+  @if (level === 'h1') {
+    <h1 class="heading-1">{{ title }}</h1>
+  } @else {
+    <h2 class="heading-2">{{ title }}</h2>
+  }
+
+  @if (description) {
+    <p>{{ description }}</p>
+  }
+</div>

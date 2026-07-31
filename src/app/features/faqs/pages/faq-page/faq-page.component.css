@@ -1,0 +1,51 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.filters button {
+  min-height: 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: white;
+  padding-inline: 1rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 800;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.filters button:hover {
+  background: var(--surface);
+}
+
+.filters button[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: white;
+}
+
+.faq-wrap,
+.question-card {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.question-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.question-card p {
+  color: var(--muted-foreground);
+}

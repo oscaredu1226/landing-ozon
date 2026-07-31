@@ -1,0 +1,67 @@
+<header>
+  <div class="container-clinic header-inner">
+    <app-logo imageSrc="assets/logo-ozon.png" />
+
+    <div class="actions">
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <ul>
+          @for (item of mainNavigation; track item.to) {
+            <li>
+              <a
+                [routerLink]="item.to"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: item.to === '/' }"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <a routerLink="/agendar-cita" class="appointment-link">Agendar cita</a>
+
+      <button
+        type="button"
+        class="menu-button"
+        aria-label="Abrir menú de navegación"
+        [attr.aria-expanded]="menuOpen"
+        (click)="openMenu()"
+      >
+        <app-icon name="Menu" size="1.5rem" />
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen) {
+    <div class="mobile-wrap">
+      <div class="overlay" aria-hidden="true" (click)="closeMenu()"></div>
+      <div class="mobile-panel" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+        <div class="panel-top">
+          <app-logo imageSrc="assets/logo-ozon.png" />
+          <button type="button" class="close-button" aria-label="Cerrar menú" (click)="closeMenu()">
+            <app-icon name="X" />
+          </button>
+        </div>
+
+        <nav aria-label="Navegación móvil">
+          <ul>
+            @for (item of mainNavigation; track item.to) {
+              <li>
+                <a
+                  [routerLink]="item.to"
+                  routerLinkActive="active"
+                  [routerLinkActiveOptions]="{ exact: item.to === '/' }"
+                >
+                  {{ item.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+
+        <a routerLink="/agendar-cita" class="mobile-cta">Agendar cita</a>
+      </div>
+    </div>
+  }
+</header>

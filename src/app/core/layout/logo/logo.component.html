@@ -1,0 +1,11 @@
+<a routerLink="/" class="logo" [class.light]="isLight" aria-label="OZON - Terapia del Dolor, ir al inicio">
+  @if (usesImage) {
+    <img [src]="imageSrc" alt="OZON Terapia del Dolor" class="logo-image" width="890" height="300" />
+  } @else {
+    <span class="mark" aria-hidden="true">O</span>
+    <span class="wordmark">
+      <span class="brand-name">OZON</span>
+      <span class="tagline">Terapia del Dolor</span>
+    </span>
+  }
+</a>

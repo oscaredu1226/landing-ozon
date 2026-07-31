@@ -1,0 +1,26 @@
+nav {
+  font-size: 0.875rem;
+}
+
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+a:hover {
+  color: var(--brand);
+}
+
+span {
+  color: var(--foreground);
+  font-weight: 700;
+}

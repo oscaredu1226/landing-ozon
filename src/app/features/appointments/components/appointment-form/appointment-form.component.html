@@ -1,0 +1,93 @@
+<form class="card-clinic" [formGroup]="form" (ngSubmit)="submit()" noValidate>
+  <div class="field">
+    <label for="fullName">Nombre completo *</label>
+    <input id="fullName" type="text" autocomplete="name" formControlName="fullName" placeholder="Ej. María Fernández" />
+    @if (hasError('fullName')) {
+      <p class="error">{{ errorMessage('fullName') }}</p>
+    }
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="phone">Número de teléfono *</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" formControlName="phone" placeholder="987 654 321" />
+      @if (hasError('phone')) {
+        <p class="error">{{ errorMessage('phone') }}</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Correo electrónico (opcional)</label>
+      <input id="email" type="email" autocomplete="email" formControlName="email" placeholder="correo@ejemplo.com" />
+      @if (hasError('email')) {
+        <p class="error">{{ errorMessage('email') }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="reason">Tipo de dolor o motivo de consulta *</label>
+    <select id="reason" formControlName="reason">
+      <option value="">Selecciona una opción</option>
+      @for (option of reasonOptions; track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+    @if (hasError('reason')) {
+      <p class="error">Selecciona un motivo de consulta.</p>
+    }
+  </div>
+
+  <div class="field-grid">
+    <div class="field">
+      <label for="preferredDate">Fecha preferida *</label>
+      <input id="preferredDate" type="date" formControlName="preferredDate" />
+      @if (hasError('preferredDate')) {
+        <p class="error">Selecciona una fecha preferida.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="preferredTime">Horario preferido *</label>
+      <select id="preferredTime" formControlName="preferredTime">
+        <option value="">Selecciona un horario</option>
+        @for (option of timeOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+      @if (hasError('preferredTime')) {
+        <p class="error">Selecciona un horario preferido.</p>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="message">Mensaje (opcional)</label>
+    <textarea id="message" rows="4" maxlength="600" formControlName="message" placeholder="Cuéntanos brevemente sobre tu caso."></textarea>
+  </div>
+
+  <div class="field checkbox-field">
+    <div>
+      <input id="consent" type="checkbox" formControlName="consent" />
+      <label for="consent">Acepto el tratamiento de mis datos personales para ser contactado por la clínica. *</label>
+    </div>
+    @if (hasError('consent')) {
+      <p class="error">{{ errorMessage('consent') }}</p>
+    }
+  </div>
+
+  <app-notice>Este formulario funciona como una demostración visual y no registra una cita real.</app-notice>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary btn-full" [disabled]="submitting">
+      @if (submitting) {
+        <app-icon name="Loader2" class="spin" />
+      }
+      Solicitar cita
+    </button>
+    <p>La solicitud está sujeta a confirmación por parte de la clínica.</p>
+    <app-whatsapp-button [fullWidth]="true" />
+  </div>
+
+  <p role="status" aria-live="polite" class="sr-only">{{ status }}</p>
+</form>

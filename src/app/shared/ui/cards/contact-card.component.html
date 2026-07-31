@@ -1,0 +1,21 @@
+<article class="card-clinic content-card">
+  <span class="icon-badge">
+    <app-icon [name]="iconName" size="1.5rem" />
+  </span>
+  <h3>{{ item.title }}</h3>
+  <div class="lines">
+    @for (line of item.lines; track line) {
+      <p>{{ line }}</p>
+    }
+  </div>
+  @if (item.href && item.actionLabel) {
+    <a
+      class="text-link"
+      [href]="item.href"
+      [target]="item.external ? '_blank' : null"
+      [rel]="item.external ? 'noopener noreferrer' : null"
+    >
+      {{ item.actionLabel }}
+    </a>
+  }
+</article>

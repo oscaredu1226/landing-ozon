@@ -1,0 +1,55 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-image {
+  width: clamp(9.5rem, 18vw, 13rem);
+  height: auto;
+  max-height: 3.25rem;
+  object-fit: contain;
+}
+
+.mark {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: var(--brand);
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  color: var(--brand-dark);
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.tagline {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.light .mark {
+  background: white;
+  color: var(--brand-dark);
+}
+
+.light .brand-name {
+  color: white;
+}
+
+.light .tagline {
+  color: var(--brand-soft);
+}

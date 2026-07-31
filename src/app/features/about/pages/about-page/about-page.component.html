@@ -1,0 +1,84 @@
+<section class="hero-section bg-surface">
+  <div class="container-clinic">
+    <app-section-heading
+      level="h1"
+      title="Sobre OZON - Terapia del Dolor"
+      description="Somos una clínica orientada a la evaluación y tratamiento de diferentes tipos de dolor. Nuestro propósito es brindar una atención cercana, responsable y personalizada, ayudando a nuestros pacientes a recuperar bienestar y mejorar su calidad de vida."
+    />
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic card-grid-2">
+    <article class="card-clinic info-card">
+      <h2 class="heading-3">Misión</h2>
+      <p>
+        Brindar atención especializada en terapia del dolor mediante evaluaciones personalizadas,
+        tratamientos responsables y acompañamiento continuo.
+      </p>
+    </article>
+    <article class="card-clinic info-card">
+      <h2 class="heading-3">Visión</h2>
+      <p>
+        Ser una clínica reconocida por su calidad de atención, profesionalismo y compromiso con el
+        bienestar de sus pacientes.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section-y bg-surface">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading title="Nuestros valores" />
+    <ul class="card-grid-3">
+      @for (value of values; track value) {
+        <li class="card-clinic value-card">{{ value }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section-y bg-white">
+  <div class="container-clinic two-column philosophy">
+    <div class="stack gap-4">
+      <h2 class="heading-2">Nuestra filosofía</h2>
+      <p class="text-muted">
+        Creemos en una atención que escucha, evalúa y explica. Cada tratamiento se recomienda
+        después de una evaluación profesional y la evolución depende de la condición y respuesta de
+        cada paciente.
+      </p>
+      <app-notice>La información presentada en este sitio no reemplaza una evaluación profesional.</app-notice>
+    </div>
+    <div class="stack gap-4">
+      <h2 class="heading-2">Principios de atención</h2>
+      <ul class="stack gap-3">
+        @for (principle of principles; track principle) {
+          <li class="card-clinic principle-card">{{ principle }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section-y bg-surface">
+  <div class="container-clinic stack gap-10">
+    <app-section-heading
+      title="Nuestras instalaciones"
+      description="Imágenes referenciales hasta contar con fotografías reales de la clínica."
+    />
+    <div class="card-grid-3">
+      @for (image of gallery; track image.alt) {
+        <img
+          [src]="image.src"
+          [alt]="image.alt"
+          width="1200"
+          height="900"
+          loading="lazy"
+          class="image-rounded aspect-4-3"
+        />
+      }
+    </div>
+  </div>
+</section>
+
+<app-cta-banner />

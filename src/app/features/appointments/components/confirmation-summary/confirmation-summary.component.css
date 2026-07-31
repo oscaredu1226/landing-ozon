@@ -1,0 +1,41 @@
+.summary {
+  padding: 1.5rem;
+}
+
+dl {
+  margin-top: 1.5rem;
+}
+
+dl div {
+  display: grid;
+  gap: 0.25rem;
+  border-top: 1px solid var(--border);
+  padding-block: 0.75rem;
+}
+
+dl div:first-child {
+  border-top: 0;
+}
+
+dt {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+
+dd {
+  color: var(--foreground);
+  font-size: 1rem;
+}
+
+@media (min-width: 640px) {
+  dl div {
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .summary {
+    padding: 2rem;
+  }
+}
