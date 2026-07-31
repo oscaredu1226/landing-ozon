@@ -1,6 +1,12 @@
-<article class="card-clinic lift-hover content-card">
-  <span class="icon-badge">
-    <app-icon [name]="condition.icon" size="1.5rem" />
-  </span>
+<article class="card-clinic lift-hover content-card pain-card">
+  @if (condition.image) {
+    <span class="pain-image-wrap">
+      <img [src]="condition.image" [alt]="condition.title" width="96" height="96" loading="lazy" />
+    </span>
+  } @else {
+    <span class="icon-badge">
+      <app-icon [name]="condition.icon" size="1.5rem" />
+    </span>
+  }
   <h3>{{ condition.title }}</h3>
 </article>

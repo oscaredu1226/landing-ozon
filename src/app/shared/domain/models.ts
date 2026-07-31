@@ -42,6 +42,7 @@ export interface PainCondition {
   title: string;
   description: string;
   icon: string;
+  image?: string;
 }
 
 export interface BenefitItem {
