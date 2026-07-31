@@ -4,13 +4,12 @@ import { Router } from '@angular/router';
 
 import { AppointmentFormData } from '../../../../shared/domain/models';
 import { IconComponent } from '../../../../shared/ui/icon/icon.component';
-import { NoticeComponent } from '../../../../shared/ui/notice/notice.component';
 import { WhatsappButtonComponent } from '../../../../shared/ui/whatsapp-button/whatsapp-button.component';
 import { reasonOptions, storeAppointment, timeOptions } from '../../domain/appointment.utils';
 
 @Component({
   selector: 'app-appointment-form',
-  imports: [ReactiveFormsModule, IconComponent, NoticeComponent, WhatsappButtonComponent],
+  imports: [ReactiveFormsModule, IconComponent, WhatsappButtonComponent],
   templateUrl: './appointment-form.component.html',
   styleUrl: './appointment-form.component.css',
 })

@@ -1,12 +1,22 @@
 <article class="card-clinic lift-hover content-card treatment-card">
-  <span class="icon-badge icon-badge-lg">
-    <app-icon [name]="treatment.icon" size="1.75rem" />
-  </span>
-  <h3 class="heading-3">{{ treatment.name }}</h3>
-  <p>{{ treatment.shortDescription }}</p>
-  <a class="text-link" [routerLink]="['/tratamientos', treatment.slug]">
-    Conocer más
-    <app-icon name="ArrowRight" size="1rem" />
-    <span class="sr-only">sobre {{ treatment.name }}</span>
-  </a>
+  <img
+    [src]="imageSrc"
+    [alt]="treatment.name"
+    width="420"
+    height="260"
+    loading="lazy"
+    class="treatment-image"
+  />
+  <div class="treatment-body">
+    <span class="icon-badge icon-badge-lg">
+      <app-icon [name]="treatment.icon" size="1.65rem" />
+    </span>
+    <h3>{{ treatment.name }}</h3>
+    <p>{{ treatment.shortDescription }}</p>
+    <a class="text-link" [routerLink]="['/tratamientos', treatment.slug]">
+      Conocer más
+      <app-icon name="ArrowRight" size="1rem" />
+      <span class="sr-only">sobre {{ treatment.name }}</span>
+    </a>
+  </div>
 </article>

@@ -1,28 +1,57 @@
 .content-card {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 1rem;
 }
 
 .treatment-card {
-  gap: 1rem;
-  padding: 1.5rem;
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+}
+
+.treatment-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.treatment-body {
+  position: relative;
+  display: flex;
+  min-height: 12rem;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem;
+}
+
+.treatment-body .icon-badge {
+  position: absolute;
+  top: -2rem;
+  right: 1.1rem;
+  border: 3px solid white;
+  background: white;
+  color: var(--brand);
+  box-shadow: var(--shadow-clinic);
 }
 
 h3 {
   color: var(--foreground);
-  font-size: 1.125rem;
+  font-size: 0.98rem;
   font-weight: 700;
 }
 
 p,
 .lines {
   color: var(--muted-foreground);
-  font-size: 0.875rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
 }
 
-.treatment-card p {
+.treatment-body p {
   flex: 1;
 }
 
@@ -32,7 +61,7 @@ p,
   align-items: center;
   gap: 0.5rem;
   color: var(--brand);
-  font-size: 1rem;
+  font-size: 0.84rem;
   font-weight: 700;
 }
 
@@ -47,7 +76,7 @@ p,
 blockquote {
   flex: 1;
   color: var(--foreground);
-  font-size: 1rem;
+  font-size: 0.86rem;
 }
 
 figcaption {
@@ -58,11 +87,11 @@ figcaption {
 
 @media (min-width: 768px) {
   .content-card {
-    padding: 1.5rem;
+    padding: 1rem;
   }
 
   p,
   .lines {
-    font-size: 1rem;
+    font-size: 0.84rem;
   }
 }

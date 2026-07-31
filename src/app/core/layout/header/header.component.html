@@ -19,7 +19,10 @@
         </ul>
       </nav>
 
-      <a routerLink="/agendar-cita" class="appointment-link">Agendar cita</a>
+      <a routerLink="/agendar-cita" class="appointment-link">
+        <app-icon name="CalendarCheck" size="1rem" />
+        Agendar cita
+      </a>
 
       <button
         type="button"
@@ -28,7 +31,7 @@
         [attr.aria-expanded]="menuOpen"
         (click)="openMenu()"
       >
-        <app-icon name="Menu" size="1.5rem" />
+        <app-icon name="Menu" size="1.65rem" />
       </button>
     </div>
   </div>

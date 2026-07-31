@@ -1,24 +1,27 @@
-<section class="hero-section bg-surface">
-  <div class="container-clinic">
-    <app-section-heading
-      level="h1"
-      title="Contáctanos"
-      description="Estamos disponibles para resolver tus consultas y ayudarte a programar una evaluación."
-    />
+<section class="contact-hero">
+  <div class="container-clinic hero-grid">
+    <div>
+      <h1 class="heading-1">Contáctanos</h1>
+      <p>
+        Estamos aquí para escucharte. Nuestro equipo está disponible para responder tus preguntas y
+        ayudarte a agendar una evaluación personalizada con nuestro especialista.
+      </p>
+    </div>
+    <img [src]="heroImage" alt="Recepción de OZON Terapia del Dolor" />
   </div>
 </section>
 
-<section class="section-y bg-white">
-  <div class="container-clinic card-grid-3">
+<section class="cards-section">
+  <div class="container-clinic contact-card-grid">
     @for (item of contactItems; track item.type) {
       <app-contact-card [item]="item" />
     }
   </div>
 </section>
 
-<section class="section-y bg-surface">
+<section class="map-section">
   <div class="container-clinic two-column">
-    <div class="stack gap-4">
+    <div class="stack gap-4 map-card">
       <img
         [src]="mapImage"
         alt="Mapa referencial con la ubicación de la clínica OZON"
@@ -27,7 +30,7 @@
         loading="lazy"
         class="image-rounded aspect-3-2 map"
       />
-      <a [href]="directionsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+      <a [href]="directionsUrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
         Cómo llegar
       </a>
     </div>
@@ -42,21 +45,25 @@
   </div>
 </section>
 
-<section class="section-y bg-white">
-  <div class="container-clinic card-grid-2">
-    @for (social of socialLinks; track social.name) {
-      <article class="card-clinic social-card">
-        <span class="icon-badge">
-          <app-icon [name]="social.name === 'Facebook' ? 'Facebook' : 'Instagram'" size="1.5rem" />
-        </span>
-        <h2 class="heading-3">{{ social.name }}</h2>
-        <p>{{ social.description }}</p>
-        <a [href]="social.href" target="_blank" rel="noopener noreferrer">
-          Visitar {{ social.name }}
-        </a>
-      </article>
-    }
+<section class="social-section">
+  <div class="container-clinic stack gap-4">
+    <h2>Síguenos en nuestras redes</h2>
+    <div class="card-grid-2 social-grid">
+      @for (social of socialLinks; track social.name) {
+        <article class="card-clinic social-card">
+          <span class="icon-badge">
+            <app-icon [name]="social.name === 'Facebook' ? 'Facebook' : 'Instagram'" size="1.5rem" />
+          </span>
+          <div>
+            <h3>{{ social.name }}</h3>
+            <p>{{ social.description }}</p>
+          </div>
+          <a [href]="social.href" target="_blank" rel="noopener noreferrer">›</a>
+        </article>
+      }
+    </div>
   </div>
 </section>
 
-<app-cta-banner />
+<app-cta-banner title="Tu bienestar es nuestra prioridad" />
+<app-contact-strip />

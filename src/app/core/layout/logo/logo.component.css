@@ -5,9 +5,9 @@
 }
 
 .logo-image {
-  width: clamp(9.5rem, 18vw, 13rem);
+  width: clamp(8.5rem, 14vw, 11.5rem);
   height: auto;
-  max-height: 3.25rem;
+  max-height: 3rem;
   object-fit: contain;
 }
 

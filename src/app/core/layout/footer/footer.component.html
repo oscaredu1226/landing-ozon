@@ -1,11 +1,16 @@
 <footer>
   <div class="container-clinic footer-grid">
     <div class="brand-block">
-      <app-logo variant="light" />
+      <app-logo imageSrc="assets/logo-ozon.png" />
       <p>
-        Atención especializada y personalizada para ayudarte a controlar el dolor y mejorar tu
-        calidad de vida.
+        Clínica especializada en el diagnóstico y tratamiento integral del dolor con enfoque humano y
+        tecnología avanzada.
       </p>
+      <div class="socials" aria-label="Redes sociales">
+        <span>f</span>
+        <span>ig</span>
+        <span>wa</span>
+      </div>
     </div>
 
     <nav aria-label="Navegación del pie de página">
@@ -39,34 +44,20 @@
       <h2>Contacto</h2>
       <ul>
         <li>
-          <app-icon name="MessageCircle" size="1rem" />
-          <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
-            WhatsApp: {{ phoneDisplay }}
-          </a>
-        </li>
-        <li>
           <app-icon name="Phone" size="1rem" />
           <a href="tel:+51987468459">{{ phoneDisplay }}</a>
         </li>
         <li>
+          <app-icon name="Phone" size="1rem" />
+          <a href="tel:+5111234567">(01) 123 4567</a>
+        </li>
+        <li>
           <app-icon name="Mail" size="1rem" />
-          <span>[Correo oficial]</span>
+          <span>informes&#64;ozon.pe</span>
         </li>
         <li>
           <app-icon name="MapPin" size="1rem" />
-          <span>
-            @for (line of addressLines; track line) {
-              <span class="line">{{ line }}</span>
-            }
-          </span>
-        </li>
-        <li>
-          <app-icon name="Clock" size="1rem" />
-          <span>
-            @for (line of scheduleLines; track line) {
-              <span class="line">{{ line }}</span>
-            }
-          </span>
+          <span>Urb. Alto de la Luna G-2B<br />José Luis Bustamante y Rivero</span>
         </li>
       </ul>
     </div>

@@ -1,10 +1,17 @@
-<section class="section-y">
-  <div class="container-clinic cta-inner">
-    <h2 class="heading-2">{{ title }}</h2>
-    <p>{{ description }}</p>
-    <div class="button-row">
-      <a routerLink="/agendar-cita" class="btn btn-primary inverted">Agendar una evaluación</a>
-      <app-whatsapp-button [fullWidth]="true" />
+<section>
+  <div class="container-clinic">
+    <div class="cta-inner">
+      <div class="watermark" aria-hidden="true">O</div>
+      <div class="cta-copy">
+        <h2>{{ title }}</h2>
+        <p>{{ description }}</p>
+      </div>
+      <div class="cta-actions">
+        <a routerLink="/agendar-cita" class="btn cta-primary">
+          <span>Agendar una evaluación</span>
+        </a>
+        <app-whatsapp-button [fullWidth]="true" />
+      </div>
     </div>
   </div>
 </section>

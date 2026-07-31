@@ -1,32 +1,34 @@
 :root {
-  --radius: 0.75rem;
+  --radius: 0.875rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.287 0.022 226.2);
+  --foreground: oklch(0.28 0.07 235);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.287 0.022 226.2);
-  --primary: oklch(0.513 0.1 228.4);
+  --card-foreground: oklch(0.28 0.07 235);
+  --primary: oklch(0.5 0.13 225);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.982 0.005 211);
   --secondary-foreground: oklch(0.45 0.078 219.6);
   --muted: oklch(0.982 0.005 211);
-  --muted-foreground: oklch(0.545 0.028 222.9);
+  --muted-foreground: oklch(0.42 0.045 235);
   --accent: oklch(0.882 0.034 205.8);
   --accent-foreground: oklch(0.45 0.078 219.6);
   --destructive: oklch(0.56 0.183 32.4);
   --border: oklch(0.914 0.014 214.4);
   --input: oklch(0.914 0.014 214.4);
   --ring: oklch(0.585 0.109 223.4);
-  --brand-dark: oklch(0.45 0.078 219.6);
-  --brand: oklch(0.513 0.1 228.4);
-  --brand-medium: oklch(0.585 0.109 223.4);
-  --brand-bright: oklch(0.658 0.118 218.6);
-  --brand-soft: oklch(0.882 0.034 205.8);
-  --surface: oklch(0.982 0.005 211);
-  --whatsapp: oklch(0.65 0.145 157.4);
-  --whatsapp-dark: oklch(0.608 0.124 161.1);
+  --brand-dark: oklch(0.31 0.09 236);
+  --brand: oklch(0.48 0.13 225);
+  --brand-medium: oklch(0.56 0.12 222);
+  --brand-bright: oklch(0.64 0.12 212);
+  --brand-soft: oklch(0.9 0.045 210);
+  --surface: oklch(0.975 0.018 215);
+  --surface-strong: oklch(0.935 0.04 210);
+  --whatsapp: oklch(0.65 0.17 153);
+  --whatsapp-dark: oklch(0.55 0.14 155);
   --coral: oklch(0.56 0.183 32.4);
-  --shadow-clinic: 0 8px 30px oklch(0.45 0.078 219.6 / 0.1);
-  --shadow-clinic-lg: 0 16px 44px oklch(0.45 0.078 219.6 / 0.16);
+  --shadow-clinic: 0 12px 30px oklch(0.31 0.09 236 / 0.1);
+  --shadow-clinic-lg: 0 20px 52px oklch(0.31 0.09 236 / 0.16);
+  --blue-gradient: linear-gradient(135deg, oklch(0.48 0.13 225), oklch(0.38 0.1 236));
 }
 
 * {
@@ -148,33 +150,33 @@ li {
 
 .container-clinic {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1.5rem;
 }
 
 .section-y {
-  padding-block: 4rem;
+  padding-block: 3rem;
 }
 
 .heading-1 {
   color: var(--foreground);
-  font-size: clamp(2.375rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: clamp(2.65rem, 5.4vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
 }
 
 .heading-2 {
   color: var(--foreground);
-  font-size: clamp(1.875rem, 3.6vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.12;
 }
 
 .heading-3 {
   color: var(--foreground);
-  font-size: clamp(1.375rem, 2vw, 1.625rem);
-  font-weight: 600;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 800;
   line-height: 1.25;
 }
 
@@ -199,7 +201,12 @@ li {
 }
 
 .hero-section {
-  padding-block: 3.5rem;
+  position: relative;
+  overflow: hidden;
+  padding-block: 3rem;
+  background:
+    linear-gradient(90deg, white 0%, oklch(0.98 0.02 213 / 0.94) 45%, transparent 78%),
+    var(--surface);
 }
 
 .grid {
@@ -278,12 +285,12 @@ li {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 0.75rem;
+  border-radius: 0.55rem;
   border: 1px solid transparent;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.45rem;
   color: inherit;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
   transition:
     background-color 200ms ease,
@@ -294,7 +301,7 @@ li {
 }
 
 .btn-primary {
-  background: var(--brand);
+  background: var(--blue-gradient);
   color: white;
   box-shadow: var(--shadow-clinic);
 }
@@ -304,9 +311,9 @@ li {
 }
 
 .btn-secondary {
-  border-color: oklch(0.513 0.1 228.4 / 0.3);
+  border-color: var(--brand);
   background: white;
-  color: var(--brand);
+  color: var(--brand-dark);
 }
 
 .btn-secondary:hover {
@@ -314,12 +321,13 @@ li {
 }
 
 .btn-whatsapp {
-  background: var(--whatsapp);
-  color: white;
+  border-color: var(--whatsapp);
+  background: white;
+  color: var(--whatsapp-dark);
 }
 
 .btn-whatsapp:hover {
-  background: var(--whatsapp-dark);
+  background: oklch(0.65 0.17 153 / 0.08);
 }
 
 .btn-full {
@@ -329,7 +337,7 @@ li {
 .card-clinic {
   height: 100%;
   border: 1px solid var(--border);
-  border-radius: 1.125rem;
+  border-radius: 0.9rem;
   background: var(--card);
   box-shadow: var(--shadow-clinic);
   transition:
@@ -354,7 +362,7 @@ li {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--surface-strong);
   color: var(--brand);
 }
 
@@ -368,7 +376,7 @@ li {
 
 .image-rounded {
   width: 100%;
-  border-radius: 1.5rem;
+  border-radius: 0.9rem;
   object-fit: cover;
   box-shadow: var(--shadow-clinic);
 }
@@ -443,15 +451,15 @@ li {
   }
 
   .container-clinic {
-    padding-inline: 2.5rem;
+    padding-inline: 2rem;
   }
 
   .section-y {
-    padding-block: 6rem;
+    padding-block: 4rem;
   }
 
   .hero-section {
-    padding-block: 5rem;
+    padding-block: 4.25rem;
   }
 
   .card-grid-2 {
@@ -473,7 +481,7 @@ li {
 
 @media (min-width: 1024px) {
   .container-clinic {
-    padding-inline: 4rem;
+    padding-inline: 2rem;
   }
 
   .two-column {

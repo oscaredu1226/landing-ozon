@@ -30,6 +30,19 @@ export class PainConditionCardComponent {
 })
 export class TreatmentCardComponent {
   @Input({ required: true }) treatment!: Treatment;
+
+  private readonly imageBySlug: Record<string, string> = {
+    ozonoterapia: 'assets/instalacion-1.jpg',
+    infiltraciones: 'assets/hero-clinica.jpg',
+    'terapia-neural': 'assets/especialista.jpg',
+    'bloqueos-terapeuticos': 'assets/instalacion-2.jpg',
+    'medicina-regenerativa': 'assets/instalacion-3.jpg',
+    'terapia-fisica': 'assets/fachada-clinica.jpg',
+  };
+
+  get imageSrc(): string {
+    return this.imageBySlug[this.treatment.slug] ?? 'assets/instalacion-1.jpg';
+  }
 }
 
 @Component({

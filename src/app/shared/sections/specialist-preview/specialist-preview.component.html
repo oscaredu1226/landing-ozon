@@ -1,27 +1,21 @@
-<section class="section-y bg-white" aria-labelledby="especialista-preview">
-  <div class="container-clinic two-column">
-    <img
-      [src]="specialistImage"
-      alt="[Fotografía real del especialista] - imagen referencial de un profesional de la salud"
-      width="1000"
-      height="1250"
-      loading="lazy"
-      class="image-rounded aspect-4-5 specialist-image"
-    />
+<section class="specialist-strip bg-white" aria-labelledby="especialista-preview">
+  <div class="container-clinic">
+    <article class="specialist-card">
+      <img
+        [src]="specialistImage"
+        alt="[Fotografía real del especialista] - imagen referencial de un profesional de la salud"
+        width="1000"
+        height="1250"
+        loading="lazy"
+      />
 
-    <div class="stack gap-5">
-      <h2 id="especialista-preview" class="heading-2">Conoce a nuestro especialista</h2>
       <div>
+        <h2 id="especialista-preview">Conoce a nuestro especialista</h2>
         <p class="doctor">Dr. / Dra. [Nombre completo]</p>
-        <p class="text-muted">[Especialidad médica]</p>
-      </div>
-      <p class="text-muted text-base-lg">
-        Profesional especializado en la evaluación y tratamiento del dolor, con un enfoque cercano,
-        responsable y personalizado.
-      </p>
-      <div>
+        <p class="meta">Médico especialista en terapia del dolor</p>
+        <p class="meta">CMP [número] | RNE [número]</p>
         <a routerLink="/especialista" class="btn btn-primary">Ver perfil profesional</a>
       </div>
-    </div>
+    </article>
   </div>
 </section>

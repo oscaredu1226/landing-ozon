@@ -1,33 +1,38 @@
-<section class="hero-section bg-surface">
-  <div class="container-clinic">
-    <app-section-heading
-      level="h1"
-      title="Preguntas frecuentes"
-      description="Encuentra respuestas a las dudas más comunes sobre nuestra evaluación, tratamientos y reservas."
-    />
+<section class="faq-hero">
+  <div class="container-clinic hero-grid">
+    <div>
+      <span class="eyebrow">Estamos para ayudarte</span>
+      <h1 class="heading-1">Preguntas frecuentes</h1>
+      <p>Encuentra respuestas a las dudas más comunes sobre nuestra evaluación, tratamientos y reservas.</p>
+      <div class="filters" role="group" aria-label="Categorías de preguntas">
+        @for (category of categories; track category) {
+          <button type="button" [attr.aria-pressed]="active === category" (click)="setActive(category)">
+            {{ category }}
+          </button>
+        }
+      </div>
+    </div>
+    <img [src]="heroImage" alt="Especialista resolviendo dudas de un paciente" />
   </div>
 </section>
 
 <section class="section-y bg-white">
   <div class="container-clinic stack gap-8">
-    <div class="filters" role="group" aria-label="Categorías de preguntas">
-      @for (category of categories; track category) {
-        <button type="button" [attr.aria-pressed]="active === category" (click)="setActive(category)">
-          {{ category }}
-        </button>
-      }
-    </div>
-
     <div class="faq-wrap">
       <app-faq-accordion [items]="items" />
     </div>
 
     <div class="card-clinic question-card">
-      <h2 class="heading-3">¿No encuentras tu respuesta?</h2>
-      <p>Escríbenos por WhatsApp y con gusto resolveremos tus consultas.</p>
-      <app-whatsapp-button />
+      <div class="whatsapp-orbit">
+        <app-whatsapp-button label="" />
+      </div>
+      <div>
+        <h2 class="heading-3">¿No encuentras la respuesta que buscas?</h2>
+        <p>Nuestro equipo está listo para ayudarte.</p>
+        <app-whatsapp-button />
+      </div>
     </div>
   </div>
 </section>
 
-<app-cta-banner />
+<app-contact-strip />

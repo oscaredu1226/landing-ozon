@@ -1,17 +1,20 @@
-<section class="hero-section bg-surface">
-  <div class="container-clinic">
-    <app-section-heading
-      level="h1"
-      eyebrow="Opciones de atención"
-      title="Nuestros tratamientos"
-      description="Ofrecemos alternativas terapéuticas seleccionadas de acuerdo con la evaluación, el diagnóstico y las necesidades de cada paciente."
-    />
+<section class="treatments-hero">
+  <div class="container-clinic hero-grid">
+    <div>
+      <span class="eyebrow">Opciones de atención</span>
+      <h1 class="heading-1">Nuestros tratamientos</h1>
+      <p>
+        Contamos con alternativas terapéuticas seguras y efectivas, seleccionadas según la
+        evaluación, el diagnóstico y las necesidades de cada paciente.
+      </p>
+    </div>
+    <img [src]="heroImage" alt="Especialista realizando atención clínica" />
   </div>
 </section>
 
 <section class="section-y bg-white">
-  <div class="container-clinic stack gap-10">
-    <div class="card-grid-3">
+  <div class="container-clinic stack gap-6">
+    <div class="treatments-grid">
       @for (treatment of treatments; track treatment.slug) {
         <app-treatment-card [treatment]="treatment" />
       }
@@ -20,23 +23,12 @@
   </div>
 </section>
 
-<section class="section-y bg-surface">
-  <div class="container-clinic stack gap-10">
-    <app-section-heading
-      title="¿Cómo definimos tu plan de tratamiento?"
-      description="Un proceso ordenado que parte siempre de una evaluación profesional."
-    />
+<section class="compact-section bg-white">
+  <div class="container-clinic stack gap-6">
+    <h2 class="section-title">¿Cómo definimos tu plan de tratamiento?</h2>
     <app-process-timeline [steps]="treatmentPlanProcess" />
   </div>
 </section>
 
-<section class="section-y bg-white">
-  <div class="container-clinic stack gap-10">
-    <app-section-heading title="Preguntas frecuentes" />
-    <div class="faq-wrap">
-      <app-faq-accordion [items]="homeFaqs" />
-    </div>
-  </div>
-</section>
-
 <app-cta-banner />
+<app-contact-strip />

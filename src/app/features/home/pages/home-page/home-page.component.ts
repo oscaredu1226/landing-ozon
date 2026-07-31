@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 
 import { FaqAccordionComponent } from '../../../../shared/ui/faq-accordion/faq-accordion.component';
 import {
-  BenefitCardComponent,
   PainConditionCardComponent,
   TestimonialCardComponent,
   TreatmentCardComponent,
@@ -11,7 +10,6 @@ import {
 import { CtaBannerComponent } from '../../../../shared/ui/cta-banner/cta-banner.component';
 import { IconComponent } from '../../../../shared/ui/icon/icon.component';
 import { ProcessTimelineComponent } from '../../../../shared/ui/process-timeline/process-timeline.component';
-import { SectionHeadingComponent } from '../../../../shared/ui/section-heading/section-heading.component';
 import { WhatsappButtonComponent } from '../../../../shared/ui/whatsapp-button/whatsapp-button.component';
 import { ContactStripComponent } from '../../../../shared/sections/contact-strip/contact-strip.component';
 import { SpecialistPreviewComponent } from '../../../../shared/sections/specialist-preview/specialist-preview.component';
@@ -27,10 +25,8 @@ import { featuredTreatmentSlugs, getTreatment } from '../../../treatments/domain
     RouterLink,
     IconComponent,
     WhatsappButtonComponent,
-    SectionHeadingComponent,
     PainConditionCardComponent,
     TreatmentCardComponent,
-    BenefitCardComponent,
     ProcessTimelineComponent,
     SpecialistPreviewComponent,
     TestimonialCardComponent,
@@ -43,10 +39,26 @@ import { featuredTreatmentSlugs, getTreatment } from '../../../treatments/domain
 })
 export class HomePageComponent {
   readonly trustPoints = [
-    'Evaluación personalizada',
-    'Atención profesional',
-    'Comunicación clara',
-    'Seguimiento del paciente',
+    {
+      title: 'Evaluación personalizada',
+      description: 'Analizamos tu caso para identificar la causa del dolor.',
+      icon: 'PersonStanding',
+    },
+    {
+      title: 'Atención profesional',
+      description: 'Equipo médico especializado en terapias avanzadas y seguras.',
+      icon: 'ShieldCheck',
+    },
+    {
+      title: 'Comunicación clara',
+      description: 'Te explicamos tu diagnóstico y tratamiento de forma comprensible.',
+      icon: 'MessagesSquare',
+    },
+    {
+      title: 'Seguimiento del paciente',
+      description: 'Acompañamos tu evolución para ajustar el tratamiento.',
+      icon: 'HeartHandshake',
+    },
   ];
   readonly heroImage = 'assets/hero-clinica.jpg';
   readonly painConditions = painConditions;

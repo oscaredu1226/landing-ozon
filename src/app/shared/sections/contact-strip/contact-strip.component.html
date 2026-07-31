@@ -1,50 +1,41 @@
-<section class="section-y bg-white" aria-labelledby="contacto-rapido">
-  <div class="container-clinic two-column">
-    <div class="stack gap-6">
-      <h2 id="contacto-rapido" class="heading-2">Información de contacto</h2>
-      <ul class="contact-list">
-        <li>
-          <app-icon name="MessageCircle" class="whatsapp" />
-          <div>
-            <p class="label">WhatsApp</p>
-            <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">{{ phoneDisplay }}</a>
-          </div>
-        </li>
-        <li>
-          <app-icon name="Phone" />
-          <div>
-            <p class="label">Teléfono</p>
-            <a href="tel:+51987468459">{{ phoneDisplay }}</a>
-          </div>
-        </li>
-        <li>
-          <app-icon name="MapPin" />
-          <div>
-            <p class="label">Dirección</p>
-            @for (line of addressLines; track line) {
-              <p class="muted">{{ line }}</p>
-            }
-          </div>
-        </li>
-        <li>
-          <app-icon name="Clock" />
-          <div>
-            <p class="label">Horario</p>
-            @for (line of scheduleLines; track line) {
-              <p class="muted">{{ line }}</p>
-            }
-          </div>
-        </li>
-      </ul>
-    </div>
-
+<section aria-label="Información rápida de contacto">
+  <div class="container-clinic contact-strip">
+    <article>
+      <app-icon name="MessageCircle" class="whatsapp" />
+      <div>
+        <p>WhatsApp</p>
+        <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">{{ phoneDisplay }}</a>
+      </div>
+    </article>
+    <article>
+      <app-icon name="Phone" />
+      <div>
+        <p>Teléfono</p>
+        <a href="tel:+51987468459">(01) 123 4567</a>
+      </div>
+    </article>
+    <article>
+      <app-icon name="MapPin" />
+      <div>
+        <p>Dirección</p>
+        <span>Urb. Alto de la Luna G-2B</span>
+        <span>José Luis Bustamante y Rivero</span>
+      </div>
+    </article>
+    <article>
+      <app-icon name="Clock" />
+      <div>
+        <p>Horario de atención</p>
+        <span>Lun - Vie: 8:00 am - 8:00 pm</span>
+        <span>Sáb: 8:00 am - 1:00 pm</span>
+      </div>
+    </article>
     <img
       [src]="mapImage"
-      alt="Vista referencial del mapa con la ubicación de la clínica OZON en José Luis Bustamante y Rivero"
-      width="1200"
-      height="800"
+      alt="Mapa referencial con la ubicación de la clínica"
+      width="260"
+      height="70"
       loading="lazy"
-      class="image-rounded aspect-3-2 bordered"
     />
   </div>
 </section>

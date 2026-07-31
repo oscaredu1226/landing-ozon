@@ -1,12 +1,14 @@
 footer {
-  background: var(--brand-dark);
-  color: var(--brand-soft);
+  background:
+    radial-gradient(circle at 10% 0%, oklch(0.47 0.12 220 / 0.45), transparent 22rem),
+    linear-gradient(135deg, oklch(0.29 0.09 235), oklch(0.21 0.07 236));
+  color: oklch(0.9 0.03 215);
 }
 
 .footer-grid {
   display: grid;
-  gap: 2.5rem;
-  padding-block: 3.5rem;
+  gap: 2rem;
+  padding-block: 2.2rem;
 }
 
 .brand-block,
@@ -18,7 +20,9 @@ nav,
 }
 
 .brand-block p {
-  font-size: 0.875rem;
+  max-width: 15rem;
+  font-size: 0.82rem;
+  line-height: 1.6;
 }
 
 h2 {
@@ -31,7 +35,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
 }
 
 a:hover {
@@ -48,6 +52,25 @@ app-icon {
   flex: 0 0 auto;
 }
 
+.socials {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.socials span {
+  display: inline-flex;
+  width: 1.45rem;
+  height: 1.45rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: white;
+  color: var(--brand-dark);
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
 .line {
   display: block;
 }
@@ -57,9 +80,9 @@ app-icon {
 }
 
 .copyright .container-clinic {
-  padding-block: 1.5rem;
+  padding-block: 1rem;
   text-align: center;
-  font-size: 0.875rem;
+  font-size: 0.78rem;
 }
 
 @media (min-width: 768px) {

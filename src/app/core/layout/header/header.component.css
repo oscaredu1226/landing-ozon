@@ -3,17 +3,17 @@ header {
   top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--border);
-  background: oklch(1 0 0 / 0.95);
+  background: oklch(1 0 0 / 0.98);
   backdrop-filter: blur(12px);
 }
 
 .header-inner {
   display: flex;
-  min-height: 72px;
+  min-height: 68px;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 0.75rem;
+  padding-block: 0.45rem;
 }
 
 .actions,
@@ -31,18 +31,18 @@ header {
 }
 
 .desktop-nav ul {
-  gap: 0.25rem;
+  gap: 1.15rem;
 }
 
 .desktop-nav a {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   align-items: center;
   border-radius: 0.5rem;
-  padding-inline: 0.75rem;
+  padding-inline: 0.2rem;
   color: var(--foreground);
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.86rem;
+  font-weight: 800;
   transition: color 200ms ease;
 }
 
@@ -55,7 +55,7 @@ header {
   font-weight: 800;
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.5rem;
+  text-underline-offset: 0.42rem;
 }
 
 .appointment-link,
@@ -64,11 +64,12 @@ header {
   min-height: 2.75rem;
   align-items: center;
   justify-content: center;
-  border-radius: 0.75rem;
-  background: var(--brand);
+  gap: 0.45rem;
+  border-radius: 0.55rem;
+  background: var(--blue-gradient);
   padding-inline: 1.25rem;
   color: white;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 800;
   transition: background-color 200ms ease;
 }

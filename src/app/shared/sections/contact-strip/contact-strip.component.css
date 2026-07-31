@@ -1,16 +1,27 @@
-.contact-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+section {
+  border-top: 1px solid var(--border);
+  background: white;
+  padding-block: 0.9rem;
 }
 
-li {
-  display: flex;
-  gap: 0.75rem;
+.contact-strip {
+  display: grid;
+  gap: 1rem;
+}
+
+article {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+article + article {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
 }
 
 app-icon {
-  margin-top: 0.25rem;
   color: var(--brand);
 }
 
@@ -18,20 +29,47 @@ app-icon {
   color: var(--whatsapp);
 }
 
-.label {
-  color: var(--foreground);
+p {
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
 a,
-.muted {
-  color: var(--muted-foreground);
+span {
+  display: block;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 a:hover {
   color: var(--brand);
 }
 
-.bordered {
-  border: 1px solid var(--border);
+img {
+  display: none;
+  width: 10rem;
+  height: 3.5rem;
+  border-radius: 0.55rem;
+  object-fit: cover;
+}
+
+@media (min-width: 760px) {
+  .contact-strip {
+    grid-template-columns: 1.1fr 1fr 1.5fr 1.45fr 10rem;
+    align-items: center;
+  }
+
+  article + article {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    padding-top: 0;
+    padding-left: 1rem;
+  }
+
+  img {
+    display: block;
+  }
 }
