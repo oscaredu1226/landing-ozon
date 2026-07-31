@@ -2,7 +2,7 @@ import { Component, HostBinding, Input } from '@angular/core';
 
 const iconPaths: Record<string, string[]> = {
   Activity: ['M22 12h-4l-3 9L9 3l-3 9H2'],
-  ArrowRight: ['M5 12h14', 'm12 5 7-7-7-7'],
+  ArrowRight: ['M5 12h14', 'm12 5 7 7-7 7'],
   Bone: [
     'M17 10c.7-.7 1.8-.7 2.5 0a3 3 0 1 0-4.2-4.2L5.8 15.3a3 3 0 1 0 4.2 4.2c.7-.7.7-1.8 0-2.5l7-7Z',
   ],
