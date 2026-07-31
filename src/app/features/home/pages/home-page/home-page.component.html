@@ -60,12 +60,12 @@
 </section>
 
 <section class="compact-section bg-white">
-  <div class="container-clinic home-treatment-layout">
+  <div class="container-clinic home-treatment-container home-treatment-layout">
     <div class="stack gap-5">
       <h2 class="section-title left">Tratamientos destacados</h2>
-      <div class="card-grid-4">
+      <div class="card-grid-4 featured-treatment-grid">
         @for (treatment of featuredTreatments; track treatment!.slug) {
-          <app-treatment-card [treatment]="treatment!" />
+          <app-treatment-card [treatment]="treatment!" [compact]="true" />
         }
       </div>
     </div>

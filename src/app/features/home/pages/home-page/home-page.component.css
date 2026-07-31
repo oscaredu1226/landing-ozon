@@ -117,6 +117,19 @@
   gap: 0.8rem;
 }
 
+.home-treatment-container {
+  max-width: 82.5rem;
+}
+
+.featured-treatment-grid {
+  gap: 1rem;
+}
+
+.featured-treatment-grid app-treatment-card {
+  display: block;
+  min-width: 0;
+}
+
 .home-treatment-layout,
 .home-bottom-grid {
   display: grid;
@@ -182,6 +195,10 @@
   .trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .featured-treatment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 900px) {
@@ -211,13 +228,31 @@
     padding-left: 1.25rem;
   }
 
-  .home-treatment-layout,
+  .home-treatment-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(19rem, 0.95fr);
+    gap: 2.15rem;
+    align-items: start;
+  }
+
   .home-bottom-grid {
     grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.8fr);
   }
 
+  .featured-treatment-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
   .why-panel {
-    padding-left: 2rem;
+    padding-left: 1.65rem;
+  }
+
+  .why-panel h2 {
+    text-align: left;
+  }
+
+  .why-panel ul {
+    gap: 0.95rem;
   }
 
   .testimonial-row {

@@ -37,6 +37,7 @@ export class PainConditionCardComponent {
 })
 export class TreatmentCardComponent {
   @Input({ required: true }) treatment!: Treatment;
+  @Input() compact = false;
 
   private readonly imageBySlug: Record<string, string> = {
     ozonoterapia: 'assets/instalacion-1.jpg',
