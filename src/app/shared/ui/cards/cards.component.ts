@@ -12,6 +12,13 @@ const iconByContactType: Record<ContactItem['type'], string> = {
   schedule: 'Clock',
 };
 
+const imageByContactType: Partial<Record<ContactItem['type'], string>> = {
+  whatsapp: 'assets/logo-wpp-original.png',
+  phone: 'assets/telefono-azul.png',
+  address: 'assets/ubicacion-azul.png',
+  schedule: 'assets/horario-azul.png',
+};
+
 @Component({
   selector: 'app-pain-condition-card',
   imports: [IconComponent],
@@ -77,5 +84,9 @@ export class ContactCardComponent {
 
   get iconName(): string {
     return iconByContactType[this.item.type];
+  }
+
+  get imageSrc(): string | undefined {
+    return imageByContactType[this.item.type];
   }
 }

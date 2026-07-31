@@ -6,11 +6,9 @@ import {
   scheduleLines,
   whatsappUrl,
 } from '../../../features/contact/domain/contact.data';
-import { IconComponent } from '../../ui/icon/icon.component';
 
 @Component({
   selector: 'app-contact-strip',
-  imports: [IconComponent],
   templateUrl: './contact-strip.component.html',
   styleUrl: './contact-strip.component.css',
 })

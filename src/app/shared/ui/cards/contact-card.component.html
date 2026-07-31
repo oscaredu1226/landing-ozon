@@ -1,6 +1,10 @@
 <article class="card-clinic content-card">
   <span class="icon-badge">
-    <app-icon [name]="iconName" size="1.5rem" />
+    @if (imageSrc) {
+      <img [src]="imageSrc" [alt]="item.title" width="34" height="34" loading="lazy" />
+    } @else {
+      <app-icon [name]="iconName" size="1.5rem" />
+    }
   </span>
   <h3>{{ item.title }}</h3>
   <div class="lines">

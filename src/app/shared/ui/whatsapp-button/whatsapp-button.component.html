@@ -5,6 +5,8 @@
   class="btn btn-whatsapp"
   [class.btn-full]="fullWidth"
 >
-  <app-icon name="MessageCircle" />
-  {{ label }}
+  <img src="assets/logo-wpp-original.png" alt="" width="24" height="24" aria-hidden="true" />
+  @if (label) {
+    <span>{{ label }}</span>
+  }
 </a>

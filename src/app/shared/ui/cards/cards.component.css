@@ -27,6 +27,12 @@
   object-fit: contain;
 }
 
+.icon-badge img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
 .treatment-card {
   overflow: hidden;
   gap: 0;

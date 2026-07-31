@@ -8,15 +8,27 @@ a {
   min-height: 3.5rem;
   align-items: center;
   justify-content: center;
+  border: 2px solid var(--whatsapp);
   border-radius: 999px;
-  background: var(--whatsapp);
-  color: white;
+  background: white;
+  color: var(--whatsapp);
   box-shadow: var(--shadow-clinic-lg);
-  transition: background-color 200ms ease;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
 }
 
 a:hover {
-  background: var(--whatsapp-dark);
+  border-color: var(--whatsapp-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 1rem 2.5rem rgba(18, 140, 126, 0.22);
+}
+
+img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
 }
 
 span {
