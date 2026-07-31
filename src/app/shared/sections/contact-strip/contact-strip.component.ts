@@ -17,5 +17,5 @@ export class ContactStripComponent {
   readonly addressLines = addressLines;
   readonly scheduleLines = scheduleLines;
   readonly whatsappHref = whatsappUrl();
-  readonly mapImage = 'assets/mapa-estatico.jpg';
+  readonly mapHref = 'https://maps.app.goo.gl/NhpxiDUqXnx5EQfC7';
 }

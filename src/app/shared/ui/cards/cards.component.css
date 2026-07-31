@@ -147,6 +147,16 @@ blockquote {
   font-size: 0.86rem;
 }
 
+.testimonial-card {
+  min-height: 15.5rem;
+  padding: 1.25rem;
+}
+
+.testimonial-card blockquote {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 figcaption {
   color: var(--brand-dark);
   font-size: 0.875rem;
@@ -161,5 +171,14 @@ figcaption {
   p,
   .lines {
     font-size: 0.84rem;
+  }
+
+  .testimonial-card {
+    min-height: 18.75rem;
+    padding: 1.35rem;
+  }
+
+  .testimonial-card blockquote {
+    font-size: 0.92rem;
   }
 }

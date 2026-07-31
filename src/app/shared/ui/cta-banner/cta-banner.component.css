@@ -1,28 +1,37 @@
 section {
-  background: white;
-  padding-block: 2rem;
   color: white;
 }
 
 .cta-inner {
   position: relative;
-  display: grid;
-  gap: 1.25rem;
   overflow: hidden;
-  border-radius: 0.85rem;
   background: linear-gradient(135deg, oklch(0.47 0.13 225), oklch(0.35 0.1 236));
-  padding: 1.5rem;
   box-shadow: var(--shadow-clinic-lg);
 }
 
-.watermark {
+.cta-inner::after {
   position: absolute;
-  right: -2.5rem;
-  bottom: -4.75rem;
-  color: oklch(1 0 0 / 0.09);
-  font-size: 14rem;
-  font-weight: 800;
-  line-height: 1;
+  right: -5rem;
+  bottom: -7rem;
+  width: 16rem;
+  height: 16rem;
+  border: 2rem solid oklch(1 0 0 / 0.08);
+  border-radius: 999px;
+  content: "";
+}
+
+.cta-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding-block: 1.2rem;
+}
+
+.cta-logo {
+  width: 4.25rem;
+  height: 4.25rem;
+  object-fit: contain;
 }
 
 .cta-copy,
@@ -41,7 +50,7 @@ h2 {
 p {
   margin-top: 0.45rem;
   color: oklch(0.93 0.035 210);
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
 
 .cta-actions {
@@ -56,10 +65,10 @@ p {
 }
 
 @media (min-width: 760px) {
-  .cta-inner {
-    grid-template-columns: 1fr 25rem;
+  .cta-layout {
+    grid-template-columns: 4.5rem minmax(0, 1fr) minmax(22rem, 26rem);
     align-items: center;
-    padding: 1.6rem 2rem;
+    padding-block: 1rem;
   }
 
   .cta-actions {

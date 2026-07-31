@@ -181,6 +181,15 @@
   gap: 1rem;
 }
 
+.testimonial-row app-testimonial-card {
+  display: block;
+  min-width: 0;
+}
+
+.home-bottom-grid > .stack {
+  align-content: start;
+}
+
 .disclaimer {
   color: var(--muted-foreground);
   font-size: 0.75rem;
@@ -235,7 +244,8 @@
   }
 
   .home-bottom-grid {
-    grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 0.8fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(21rem, 0.82fr);
+    align-items: start;
   }
 
   .featured-treatment-grid {
@@ -257,5 +267,6 @@
 
   .testimonial-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
   }
 }
