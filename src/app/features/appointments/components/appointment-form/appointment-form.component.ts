@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -16,6 +16,7 @@ import { reasonOptions, storeAppointment, timeOptions } from '../../domain/appoi
 export class AppointmentFormComponent {
   private readonly formBuilder = inject(FormBuilder);
   private readonly router = inject(Router);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly reasonOptions = reasonOptions;
   readonly timeOptions = timeOptions;
@@ -41,11 +42,14 @@ export class AppointmentFormComponent {
     this.form.markAllAsTouched();
     if (this.form.invalid) {
       this.status = 'Revisa los campos marcados para continuar.';
+      this.element.nativeElement
+        .querySelector<HTMLElement>('input.ng-invalid, select.ng-invalid, textarea.ng-invalid')
+        ?.focus();
       return;
     }
 
     this.submitting = true;
-    this.status = 'Enviando tu solicitud...';
+    this.status = 'Enviando tu solicitud…';
 
     window.setTimeout(() => {
       storeAppointment(this.form.getRawValue() as AppointmentFormData);
