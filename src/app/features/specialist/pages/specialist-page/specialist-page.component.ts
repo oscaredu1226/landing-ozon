@@ -13,7 +13,7 @@ import { WhatsappButtonComponent } from '../../../../shared/ui/whatsapp-button/w
   styleUrl: './specialist-page.component.css',
 })
 export class SpecialistPageComponent {
-  readonly specialistImage = 'assets/especialista.jpg';
+  readonly specialistImage = 'assets/dr-oscar-soto.png';
   readonly blocks = [
     { title: 'Formación académica', items: ['[Formación académica]'] },
     { title: 'Certificaciones', items: ['[Certificaciones]'] },

@@ -8,5 +8,5 @@ import { RouterLink } from '@angular/router';
   styleUrl: './specialist-preview.component.css',
 })
 export class SpecialistPreviewComponent {
-  readonly specialistImage = 'assets/especialista.jpg';
+  readonly specialistImage = 'assets/dr-oscar-soto.png';
 }
