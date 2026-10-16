@@ -1,16 +1,20 @@
-<section class="appointment-hero">
+<section class="page-banner appointment-hero">
   <div class="container-clinic hero-grid">
     <div class="stack gap-5">
       <app-breadcrumbs [items]="[{ label: 'Inicio', to: '/' }, { label: 'Solicitar cita' }]" />
       <h1 class="heading-1">Solicita una cita</h1>
-      <p>
-        Completa el formulario y nos comunicaremos contigo para confirmar la disponibilidad.
-      </p>
+      <p>Completa el formulario y nos comunicaremos contigo para confirmar la disponibilidad.</p>
       <div class="demo-notice">
         Este formulario funciona como una demostración visual y no registra una cita real.
       </div>
     </div>
-    <img src="assets/hero-clinica.jpg" alt="Especialista conversando con un paciente" />
+    <img
+      src="assets/hero-clinica.jpg"
+      alt="Especialista conversando con un paciente"
+      width="1400"
+      height="1050"
+      fetchpriority="high"
+    />
   </div>
 </section>
 

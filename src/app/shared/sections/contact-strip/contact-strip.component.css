@@ -1,100 +1,75 @@
 section {
-  border-top: 1px solid var(--border);
-  background: white;
-  padding-block: 0.9rem;
+  background: var(--surface);
+  padding-block: 2rem;
 }
-
 .contact-strip {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
 }
-
 article {
   display: grid;
-  grid-template-columns: 2.2rem 1fr;
-  gap: 0.65rem;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.875rem;
   align-items: center;
 }
-
-article + article {
-  border-top: 1px solid var(--border);
-  padding-top: 1rem;
-}
-
 .strip-icon {
-  display: block;
-  width: 2.15rem;
-  height: 2.15rem;
+  width: 2.25rem;
+  height: 2.25rem;
   object-fit: contain;
 }
-
 p {
+  margin-bottom: 0.3rem;
   color: var(--muted-foreground);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
 }
-
 a,
 span {
   display: block;
   color: var(--foreground);
-  font-size: 0.82rem;
-  font-weight: 800;
-  line-height: 1.25;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.5;
 }
-
 a:hover {
   color: var(--brand);
+  text-decoration: underline;
 }
-
+article a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
 .map-preview {
   display: grid;
-  gap: 0.25rem;
-  border-top: 1px solid var(--border);
-  padding-top: 1rem;
-  color: var(--brand);
+  align-content: center;
+  gap: 0.5rem;
+  max-width: 20rem;
   text-align: center;
 }
-
 .map-preview img {
   width: 100%;
-  height: 5.25rem;
-  border-radius: 0.55rem;
+  height: 5rem;
+  border-radius: var(--radius);
   object-fit: cover;
 }
-
 .map-preview span {
-  color: var(--brand);
-  font-size: 0.68rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.map-preview:hover span {
   color: var(--brand-dark);
+  font-size: 0.8125rem;
 }
-
-@media (min-width: 760px) {
+@media (min-width: 600px) {
   .contact-strip {
-    grid-template-columns: 1.1fr 1fr 1.5fr 1.45fr 11.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+@media (min-width: 1150px) {
+  .contact-strip {
+    grid-template-columns: 1fr 1fr 1.5fr 1.5fr 11rem;
+    gap: 1.25rem;
     align-items: center;
   }
-
-  article + article {
-    border-top: 0;
-    border-left: 1px solid var(--border);
-    padding-top: 0;
-    padding-left: 1rem;
-  }
-
   .map-preview {
-    border-top: 0;
-    border-left: 1px solid var(--border);
-    padding-top: 0;
-    padding-left: 1rem;
-  }
-
-  .map-preview img {
-    height: 3.2rem;
+    border-left: 1px solid #c6dedd;
+    padding-left: 1.25rem;
   }
 }

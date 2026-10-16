@@ -1,18 +1,18 @@
 <section class="home-hero">
   <div class="container-clinic home-hero-grid">
-    <div class="hero-copy fade-up">
-      <span class="hero-pill">Atención especializada en terapia del dolor</span>
-      <h1 class="heading-1">Recupera movimiento y confianza con una atención personalizada</h1>
+    <div class="hero-copy">
+      <h1 class="heading-1"><span translate="no">OZON</span> Terapia del dolor</h1>
+      <p class="hero-intro">Recupera movimiento y confianza con una atención personalizada.</p>
       <p>
-        En OZON - Terapia del Dolor ofrecemos evaluación profesional y tratamientos mínimamente
-        invasivos para aliviar el dolor, mejorar tu calidad de vida y acompañarte en cada paso.
+        Evaluación profesional y tratamientos mínimamente invasivos para aliviar el dolor y mejorar
+        tu calidad de vida, con acompañamiento en cada paso.
       </p>
       <div class="hero-actions">
         <a routerLink="/agendar-cita" class="btn btn-primary">
           <app-icon name="CalendarCheck" />
           Agendar una evaluación
         </a>
-        <app-whatsapp-button />
+        <app-whatsapp-button [fullWidth]="true" />
       </div>
       <p class="hero-note">
         <app-icon name="ShieldCheck" size="1rem" />
@@ -25,6 +25,7 @@
       alt="Especialista conversando de forma cercana con una paciente adulta en un consultorio iluminado"
       width="1400"
       height="1050"
+      fetchpriority="high"
       class="hero-image"
     />
   </div>
@@ -35,7 +36,7 @@
     @for (point of trustPoints; track point.title) {
       <article>
         @if (point.image) {
-          <img [src]="point.image" [alt]="point.title" width="56" height="56" loading="lazy" />
+          <img [src]="point.image" alt="" width="56" height="56" loading="lazy" />
         } @else {
           <app-icon [name]="point.icon" size="2.15rem" />
         }
@@ -87,9 +88,9 @@
   </div>
 </section>
 
-<section class="compact-section bg-white">
-  <div class="container-clinic stack gap-6">
-    <h2 class="section-title">¿Cómo es nuestro proceso de atención?</h2>
+<section class="compact-section process-section">
+  <div class="container-clinic stack gap-8">
+    <h2 class="section-title">Tu camino de atención</h2>
     <app-process-timeline [steps]="careProcess" />
   </div>
 </section>

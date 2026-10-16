@@ -1,78 +1,23 @@
-.treatments-hero {
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, white 0%, oklch(0.98 0.018 216 / 0.95) 44%, transparent 80%),
-    var(--surface);
-}
-
-.hero-grid {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 2.5rem;
-}
-
-.eyebrow {
-  display: inline-flex;
-  border-radius: 999px;
-  background: var(--brand-soft);
-  padding: 0.35rem 0.9rem;
-  color: var(--brand-dark);
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-h1 {
-  margin-top: 1rem;
-}
-
-p {
-  max-width: 32rem;
-  margin-top: 1rem;
-  color: var(--muted-foreground);
-  font-size: 1.05rem;
-}
-
-img {
-  width: calc(100% + 3rem);
-  max-width: none;
-  margin-inline: -1.5rem;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
 .treatments-grid {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
-
 .compact-section {
-  padding-block: 2rem 1rem;
+  padding-block: 3rem;
+  background: var(--surface);
 }
-
 .section-title {
   color: var(--brand-dark);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 800;
-  text-align: center;
+  font-size: 1.75rem;
+  line-height: 1.3;
 }
-
-@media (min-width: 760px) {
+@media (min-width: 640px) {
   .treatments-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-@media (min-width: 980px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    align-items: center;
-    min-height: 21rem;
-    padding-block: 0;
-  }
-
-  img {
-    height: 21rem;
-    margin-inline: 0 -6rem;
-    width: calc(100% + 6rem);
+@media (min-width: 1100px) {
+  .treatments-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

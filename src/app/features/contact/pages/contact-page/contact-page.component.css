@@ -1,100 +1,55 @@
-.contact-hero {
-  overflow: hidden;
-  background:
-    linear-gradient(90deg, white 0%, oklch(0.98 0.018 216 / 0.94) 44%, transparent 80%),
-    var(--surface);
-}
-
-.hero-grid {
-  display: grid;
-  gap: 1.5rem;
-  padding-block: 2.5rem;
-}
-
-.hero-grid p {
-  max-width: 35rem;
-  margin-top: 1rem;
-  color: var(--muted-foreground);
-  font-size: 1.05rem;
-}
-
-.hero-grid img {
-  width: calc(100% + 3rem);
-  max-width: none;
-  margin-inline: -1.5rem;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
 .cards-section,
 .map-section,
 .social-section {
-  background: white;
-  padding-block: 2rem;
+  padding-block: 3rem;
 }
-
+.map-section {
+  background: var(--surface);
+}
 .contact-card-grid {
   display: grid;
   gap: 1rem;
 }
-
-.map {
-  border: 1px solid var(--border);
-  box-shadow: none;
-}
-
 .map-card .btn {
   width: fit-content;
   margin-inline: auto;
 }
-
 .social-section h2 {
   color: var(--brand-dark);
-  text-align: center;
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.3;
 }
-
 .social-card {
   display: grid;
-  grid-template-columns: 3rem 1fr 2rem;
+  grid-template-columns: 3rem minmax(0, 1fr) 2.75rem;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 1.25rem;
 }
-
 .social-card h3 {
-  color: var(--foreground);
-  font-size: 1.1rem;
+  font-size: 1.125rem;
 }
-
 .social-card p {
   color: var(--muted-foreground);
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
 }
-
 .social-card a {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
   color: var(--brand);
-  font-size: 2rem;
 }
-
-@media (min-width: 760px) {
+.social-card a:hover {
+  background: var(--surface);
+}
+@media (min-width: 640px) {
   .contact-card-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-@media (min-width: 900px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: center;
-    min-height: 21rem;
-    padding-block: 0;
-  }
-
-  .hero-grid img {
-    width: calc(100% + 6rem);
-    height: 21rem;
-    margin-inline: 0 -6rem;
+@media (min-width: 1150px) {
+  .contact-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

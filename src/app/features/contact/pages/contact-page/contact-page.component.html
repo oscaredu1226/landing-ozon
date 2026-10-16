@@ -1,4 +1,4 @@
-<section class="contact-hero">
+<section class="page-banner contact-hero">
   <div class="container-clinic hero-grid">
     <div>
       <h1 class="heading-1">Contáctanos</h1>
@@ -7,7 +7,13 @@
         ayudarte a agendar una evaluación personalizada con nuestro especialista.
       </p>
     </div>
-    <img [src]="heroImage" alt="Recepción de OZON Terapia del Dolor" />
+    <img
+      [src]="heroImage"
+      alt="Imagen referencial de una clínica"
+      width="1200"
+      height="800"
+      fetchpriority="high"
+    />
   </div>
 </section>
 
@@ -52,13 +58,23 @@
       @for (social of socialLinks; track social.name) {
         <article class="card-clinic social-card">
           <span class="icon-badge">
-            <app-icon [name]="social.name === 'Facebook' ? 'Facebook' : 'Instagram'" size="1.5rem" />
+            <app-icon
+              [name]="social.name === 'Facebook' ? 'Facebook' : 'Instagram'"
+              size="1.5rem"
+            />
           </span>
           <div>
             <h3>{{ social.name }}</h3>
             <p>{{ social.description }}</p>
           </div>
-          <a [href]="social.href" target="_blank" rel="noopener noreferrer">›</a>
+          <a
+            [href]="social.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'Visitar ' + social.name"
+          >
+            <app-icon name="ArrowRight" />
+          </a>
         </article>
       }
     </div>

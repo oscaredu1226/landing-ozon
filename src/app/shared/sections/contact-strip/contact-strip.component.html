@@ -1,37 +1,71 @@
-<section aria-label="Informacion rapida de contacto">
+<section aria-label="Información rápida de contacto">
   <div class="container-clinic contact-strip">
     <article>
-      <img class="strip-icon" src="assets/wpp-azul.png" alt="" width="40" height="40" aria-hidden="true" />
+      <img
+        class="strip-icon"
+        src="assets/wpp-azul.png"
+        alt=""
+        width="40"
+        height="40"
+        aria-hidden="true"
+      />
       <div>
         <p>WhatsApp</p>
         <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">{{ phoneDisplay }}</a>
       </div>
     </article>
     <article>
-      <img class="strip-icon" src="assets/telefono-azul.png" alt="" width="40" height="40" aria-hidden="true" />
+      <img
+        class="strip-icon"
+        src="assets/telefono-azul.png"
+        alt=""
+        width="40"
+        height="40"
+        aria-hidden="true"
+      />
       <div>
-        <p>Telefono</p>
-        <a href="tel:+51987468459">(01) 123 4567</a>
+        <p>Teléfono</p>
+        <a href="tel:+51987468459">{{ phoneDisplay }}</a>
       </div>
     </article>
     <article>
-      <img class="strip-icon" src="assets/ubicacion-azul.png" alt="" width="40" height="40" aria-hidden="true" />
+      <img
+        class="strip-icon"
+        src="assets/ubicacion-azul.png"
+        alt=""
+        width="40"
+        height="40"
+        aria-hidden="true"
+      />
       <div>
-        <p>Direccion</p>
+        <p>Dirección</p>
         <span>Urb. Alto de la Luna G-2B</span>
-        <span>Jose Luis Bustamante y Rivero</span>
+        <span>José Luis Bustamante y Rivero</span>
       </div>
     </article>
     <article>
-      <img class="strip-icon" src="assets/horario-azul.png" alt="" width="40" height="40" aria-hidden="true" />
+      <img
+        class="strip-icon"
+        src="assets/horario-azul.png"
+        alt=""
+        width="40"
+        height="40"
+        aria-hidden="true"
+      />
       <div>
-        <p>Horario de atencion</p>
+        <p>Horario de atención</p>
         <span>Lun - Vie: 8:00 am - 8:00 pm</span>
-        <span>Sab: 8:00 am - 1:00 pm</span>
+        <span>Sáb: 8:00 am - 1:00 pm</span>
       </div>
     </article>
     <a class="map-preview" [href]="mapHref" target="_blank" rel="noopener noreferrer">
-      <img src="assets/mapa-estatico.jpg" alt="Ver ubicacion de OZON en Google Maps" width="260" height="70" loading="lazy" />
+      <img
+        src="assets/mapa-estatico.jpg"
+        alt="Ubicación de OZON"
+        width="260"
+        height="70"
+        loading="lazy"
+      />
       <span>Ver en Google Maps</span>
     </a>
   </div>

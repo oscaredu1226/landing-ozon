@@ -1,4 +1,4 @@
-<ol>
+<ol [style.--step-count]="steps.length">
   @for (item of steps; track item.step) {
     <li class="card-clinic">
       <div class="step-marker">
@@ -12,7 +12,9 @@
         </span>
       </div>
       <div>
-        <h3><span class="sr-only">Paso {{ item.step }}: </span>{{ item.title }}</h3>
+        <h3>
+          <span class="sr-only">Paso {{ item.step }}: </span>{{ item.title }}
+        </h3>
         <p>{{ item.description }}</p>
       </div>
     </li>

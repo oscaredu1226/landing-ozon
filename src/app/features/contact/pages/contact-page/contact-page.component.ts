@@ -18,6 +18,5 @@ export class ContactPageComponent {
   readonly mapImage = 'assets/mapa-estatico.jpg';
   readonly facadeImage = 'assets/fachada-clinica.jpg';
   readonly heroImage = 'assets/fachada-clinica.jpg';
-  readonly directionsUrl =
-    'https://www.google.com/maps/search/?api=1&query=Urb.+Alto+de+la+Luna+G-2B+Jose+Luis+Bustamante+y+Rivero';
+  readonly directionsUrl = 'https://maps.app.goo.gl/NhpxiDUqXnx5EQfC7';
 }

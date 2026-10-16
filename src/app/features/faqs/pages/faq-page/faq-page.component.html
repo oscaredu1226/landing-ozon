@@ -1,18 +1,30 @@
-<section class="faq-hero">
+<section class="page-banner faq-hero">
   <div class="container-clinic hero-grid">
     <div>
-      <span class="eyebrow">Estamos para ayudarte</span>
       <h1 class="heading-1">Preguntas frecuentes</h1>
-      <p>Encuentra respuestas a las dudas más comunes sobre nuestra evaluación, tratamientos y reservas.</p>
+      <p>
+        Encuentra respuestas a las dudas más comunes sobre nuestra evaluación, tratamientos y
+        reservas.
+      </p>
       <div class="filters" role="group" aria-label="Categorías de preguntas">
         @for (category of categories; track category) {
-          <button type="button" [attr.aria-pressed]="active === category" (click)="setActive(category)">
+          <button
+            type="button"
+            [attr.aria-pressed]="active === category"
+            (click)="setActive(category)"
+          >
             {{ category }}
           </button>
         }
       </div>
     </div>
-    <img [src]="heroImage" alt="Especialista resolviendo dudas de un paciente" />
+    <img
+      [src]="heroImage"
+      alt="Especialista resolviendo dudas de un paciente"
+      width="1400"
+      height="1050"
+      fetchpriority="high"
+    />
   </div>
 </section>
 
